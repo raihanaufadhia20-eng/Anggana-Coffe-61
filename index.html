@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Cafe POS & AI — Cafe Anggana 61</title>
+  <title>Anggana.61 — Smart Cafe POS & AI System</title>
   <style>
     :root {
-      --bg-main: #0e1015;
-      --bg-card: #161922;
-      --bg-elevated: #1f2430;
-      --border: #2c3242;
+      --bg-main: #0b0d12;
+      --bg-card: #141720;
+      --bg-elevated: #1c202d;
+      --border: #2a3040;
+      --gold: #c9a35e;
       --accent: #ff9500;
       --accent-hover: #e08400;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --success: #10b981;
       --danger: #ef4444;
-      --warning: #f59e0b;
       --info: #3b82f6;
     }
 
@@ -35,11 +35,11 @@
       flex-direction: column;
     }
 
-    /* Navbar */
+    /* Header */
     header {
-      background-color: var(--bg-card);
+      background-color: #08090c;
       border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem;
+      padding: 0.85rem 2rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -53,69 +53,41 @@
     .brand {
       display: flex;
       align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-svg {
+      height: 44px;
+      width: auto;
+    }
+
+    .system-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      border-left: 1px solid var(--border);
+      padding-left: 1rem;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
       gap: 0.75rem;
     }
 
-    .brand-badge {
-      background: var(--accent);
-      color: #000;
-      font-weight: 800;
-      padding: 0.35rem 0.65rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    .role-tabs {
-      display: flex;
-      gap: 0.5rem;
-      background: var(--bg-main);
-      padding: 0.35rem;
-      border-radius: 10px;
+    .user-badge {
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-    }
-
-    .role-btn {
-      background: transparent;
-      color: var(--text-muted);
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 7px;
-      cursor: pointer;
+      padding: 0.4rem 0.85rem;
+      border-radius: 99px;
+      font-size: 0.82rem;
       font-weight: 600;
-      font-size: 0.88rem;
-      transition: all 0.2s;
+      color: var(--gold);
     }
 
-    .role-btn.active {
-      background: var(--accent);
-      color: #000;
-    }
-
-    .btn-reset {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 0.45rem 0.85rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.8rem;
-    }
-
-    .btn-reset:hover {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-
-    /* Main Container */
+    /* Main Layout */
     main {
       max-width: 1320px;
       width: 100%;
@@ -141,7 +113,7 @@
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 1rem;
     }
 
@@ -155,6 +127,9 @@
     @media (max-width: 900px) {
       .grid-2 {
         grid-template-columns: 1fr;
+      }
+      .system-subtitle {
+        display: none;
       }
     }
 
@@ -174,7 +149,6 @@
       align-items: center;
     }
 
-    /* Menu Item Card */
     .menu-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -201,20 +175,9 @@
       color: var(--accent);
     }
 
-    .tag.success {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--success);
-    }
-
-    .tag.danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: var(--danger);
-    }
-
-    .tag.info {
-      background: rgba(59, 130, 246, 0.15);
-      color: var(--info);
-    }
+    .tag.success { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .tag.danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+    .tag.info { background: rgba(59, 130, 246, 0.15); color: var(--info); }
 
     .price {
       font-size: 1.05rem;
@@ -231,54 +194,33 @@
       border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: background 0.2s;
     }
 
-    .btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-sm {
-      padding: 0.4rem 0.75rem;
-      font-size: 0.8rem;
-    }
-
+    .btn:hover { background: var(--accent-hover); }
+    .btn-sm { padding: 0.42rem 0.8rem; font-size: 0.8rem; }
     .btn-outline {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text-main);
     }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      background: transparent;
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
+    .btn-outline:hover { border-color: var(--accent); background: transparent; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
 
     input, select {
       width: 100%;
       background: var(--bg-main);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 0.55rem 0.75rem;
+      padding: 0.58rem 0.75rem;
       border-radius: 8px;
       font-size: 0.88rem;
       outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--accent);
-    }
+    input:focus, select:focus { border-color: var(--accent); }
 
     label {
       display: block;
@@ -287,41 +229,16 @@
       margin-bottom: 0.35rem;
     }
 
-    .form-group {
-      margin-bottom: 0.85rem;
-    }
+    .form-group { margin-bottom: 0.9rem; }
 
     /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--text-muted);
-      font-weight: 600;
-      background: var(--bg-elevated);
-    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-weight: 600; background: var(--bg-elevated); }
 
     /* Admin Sub-nav */
-    .sub-tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-    }
-
+    .sub-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
     .sub-btn {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -332,37 +249,47 @@
       font-weight: 600;
       font-size: 0.85rem;
     }
-
     .sub-btn.active {
       border-color: var(--accent);
       color: var(--accent);
       background: rgba(255, 149, 0, 0.08);
     }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
 
-    .admin-panel {
-      display: none;
+    /* Login Card */
+    .login-wrapper {
+      max-width: 420px;
+      margin: 2.5rem auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
     }
 
-    .admin-panel.active {
-      display: block;
+    .cred-hint {
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+      line-height: 1.5;
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       justify-content: center;
       align-items: center;
       z-index: 100;
       padding: 1rem;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -388,11 +315,7 @@
       display: none;
     }
 
-    .stat-val {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-top: 0.35rem;
-    }
+    .stat-val { font-size: 1.5rem; font-weight: 800; margin-top: 0.35rem; }
 
     .kds-card {
       background: var(--bg-elevated);
@@ -405,43 +328,50 @@
       justify-content: space-between;
       gap: 0.8rem;
     }
-
-    .kds-card.processing {
-      border-top-color: var(--info);
-    }
+    .kds-card.processing { border-top-color: var(--info); }
   </style>
 </head>
 <body>
 
 <header>
   <div class="brand">
-    <div class="brand-badge">POS + AI</div>
-    <h1>Cafe <span>Anggana 61</span></h1>
+    <!-- Logo SVG Anggana.61 Coffee & Resto -->
+    <svg class="logo-svg" viewBox="0 0 260 65" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ilustrasi Padi Emas -->
+      <path d="M72 20 Q130 4 182 22" fill="none" stroke="#c9a35e" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#c9a35e">
+        <ellipse cx="88" cy="14" rx="5" ry="2.2" transform="rotate(-25 88 14)"/>
+        <ellipse cx="102" cy="11" rx="5" ry="2.2" transform="rotate(-18 102 11)"/>
+        <ellipse cx="116" cy="9" rx="5" ry="2.2" transform="rotate(-10 116 9)"/>
+        <ellipse cx="130" cy="9" rx="5" ry="2.2" transform="rotate(0 130 9)"/>
+        <ellipse cx="144" cy="10" rx="5" ry="2.2" transform="rotate(10 144 10)"/>
+        <ellipse cx="158" cy="13" rx="5" ry="2.2" transform="rotate(20 158 13)"/>
+        <ellipse cx="171" cy="17" rx="4.5" ry="2" transform="rotate(30 171 17)"/>
+      </g>
+      <!-- Teks Utama Anggana.61 -->
+      <text x="130" y="45" text-anchor="middle" fill="#c9a35e" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="bold" letter-spacing="0.5">Anggana.61</text>
+      <!-- Subteks COFFEE & RESTO -->
+      <text x="172" y="58" text-anchor="middle" fill="#c9a35e" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" letter-spacing="2.2">COFFEE &amp; RESTO</text>
+    </svg>
+
+    <div class="system-subtitle">Smart POS &amp; AI System</div>
   </div>
 
-  <div class="role-tabs">
-    <button class="role-btn active" onclick="switchRole('customer', this)">Pelanggan</button>
-    <button class="role-btn" onclick="switchRole('barista', this)">Barista / KDS</button>
-    <button class="role-btn" onclick="switchRole('admin', this)">Admin / Manajer</button>
-  </div>
-
-  <button class="btn-reset" onclick="resetDemoData()">Reset Data Demo</button>
+  <div class="header-actions" id="header-controls"></div>
 </header>
 
 <main>
-  <!-- ==================== VIEW 1: PELANGGAN ==================== -->
+  <!-- ==================== VIEW 1: PELANGGAN (TAMU / TANPA LOGIN) ==================== -->
   <section id="view-customer" class="view-section active">
     <div class="grid-2">
-      <!-- Katalog Menu -->
       <div class="card">
         <div class="card-title">
-          <span>Katalog Menu Cafe Anggana 61</span>
-          <span class="tag">Self-Order / Kasir</span>
+          <span>Katalog Menu Anggana.61</span>
+          <span class="tag">Akses Tamu (Pelanggan)</span>
         </div>
         <div id="customer-menu-grid" class="grid-3"></div>
       </div>
 
-      <!-- Keranjang & Checkout -->
       <div class="card">
         <div class="card-title">
           <span>Keranjang Pesanan</span>
@@ -453,9 +383,8 @@
           <input type="text" id="cust-name" placeholder="Contoh: Raihan - Meja 04" />
         </div>
 
-        <div id="cart-items" style="margin-bottom: 1rem; max-height: 260px; overflow-y: auto;"></div>
+        <div id="cart-items" style="margin-bottom: 1rem; max-height: 250px; overflow-y: auto;"></div>
 
-        <!-- Voucher -->
         <div class="form-group" style="display: flex; gap: 0.5rem;">
           <input type="text" id="cust-voucher" placeholder="Kode Voucher (coba: ANGGANA20)" />
           <button class="btn btn-outline btn-sm" onclick="applyCustomerVoucher()">Pakai</button>
@@ -479,31 +408,58 @@
 
         <button class="btn" style="width: 100%;" onclick="submitCustomerOrder()">Kirim Pesanan ke Barista</button>
 
-        <!-- Tracking Status Pesanan Pelanggan -->
         <div style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem;">
-          <div class="card-title" style="font-size: 0.9rem;">Status Pesanan Terakhir</div>
+          <div class="card-title" style="font-size: 0.9rem;">Status Pesanan Terakhir Anda</div>
           <div id="customer-order-status" style="font-size: 0.84rem; color: var(--text-muted);">Belum ada pesanan aktif.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== VIEW 2: BARISTA / KDS ==================== -->
+  <!-- ==================== VIEW 2: HALAMAN LOGIN STAFF & ADMIN ==================== -->
+  <section id="view-login" class="view-section">
+    <div class="login-wrapper">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 0.35rem;">Portal Login Internal</h2>
+        <p style="font-size: 0.84rem; color: var(--text-muted);">Masuk menggunakan akun Barista atau Admin / Manajer</p>
+      </div>
+
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="login-username" placeholder="Masukkan username" />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Masukkan password" onkeypress="if(event.key==='Enter') handleLogin()" />
+      </div>
+
+      <button class="btn" style="width: 100%; margin-top: 0.5rem;" onclick="handleLogin()">Masuk ke Sistem</button>
+      <button class="btn btn-outline" style="width: 100%; margin-top: 0.6rem;" onclick="backToGuest()">← Kembali ke Halaman Pelanggan</button>
+
+      <div class="cred-hint">
+        <strong>Akun Terdaftar di Database (`users`):</strong><br>
+        • <strong>Barista:</strong> user: <code>barista</code> | pass: <code>123</code><br>
+        • <strong>Admin / Manajer:</strong> user: <code>admin</code> | pass: <code>123</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: WORKSPACE BARISTA / KDS ==================== -->
   <section id="view-barista" class="view-section">
     <div id="low-stock-banner" style="display:none; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 1.25rem; font-size: 0.88rem;"></div>
 
     <div class="card">
       <div class="card-title">
-        <span>Kitchen Display System (KDS) — Antrean Pesanan Aktif</span>
+        <span>Kitchen Display System (KDS) — Operasional Barista</span>
         <span class="tag">Auto-Deduct Stok Resep (BOM)</span>
       </div>
       <div id="kds-grid" class="grid-3"></div>
     </div>
   </section>
 
-  <!-- ==================== VIEW 3: ADMIN / MANAJER ==================== -->
+  <!-- ==================== VIEW 4: DASHBOARD ADMIN / MANAJER ==================== -->
   <section id="view-admin" class="view-section">
-    <!-- Ringkasan Statistik -->
     <div class="grid-4">
       <div class="card">
         <div style="font-size: 0.8rem; color: var(--text-muted);">Total Pendapatan (Selesai)</div>
@@ -523,7 +479,6 @@
       </div>
     </div>
 
-    <!-- Navigasi Modul Admin -->
     <div class="sub-tabs">
       <button class="sub-btn active" onclick="switchAdminPanel('panel-reports', this)">Laporan Penjualan & Void</button>
       <button class="sub-btn" onclick="switchAdminPanel('panel-ai', this)">Prediksi Kebutuhan Bahan (AI)</button>
@@ -558,7 +513,7 @@
     <div id="panel-ai" class="admin-panel card">
       <div class="card-title">
         <span>AI Insights — Prediksi Restock Bahan Baku Mingguan</span>
-        <button class="btn btn-sm" onclick="runAiPrediction()">Jalankan Analisis AI</button>
+        <button class="btn btn-sm" onclick="runAiPrediction(true)">Jalankan Analisis AI</button>
       </div>
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
         Modul AI menghitung tren pemakaian bahan baku dari transaksi selesai dan membandingkannya dengan sisa stok di gudang untuk mencegah <em>stockout</em>.
@@ -582,7 +537,6 @@
     <!-- Panel 3: Inventaris & Opname -->
     <div id="panel-inventory" class="admin-panel">
       <div class="grid-2" style="margin-bottom: 1.5rem;">
-        <!-- Input Barang Masuk -->
         <div class="card">
           <div class="card-title">Input Bahan Baku Masuk (Restock)</div>
           <div class="form-group">
@@ -596,7 +550,6 @@
           <button class="btn btn-success btn-sm" onclick="submitRestock()">Tambah Stok Masuk</button>
         </div>
 
-        <!-- Stock Opname -->
         <div class="card">
           <div class="card-title">Update Stok Fisik (Stock Opname)</div>
           <div class="form-group">
@@ -616,7 +569,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title">Daftar Stok Bahan Baku & Log Pergerakan</div>
+        <div class="card-title">Daftar Stok Bahan Baku</div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -694,7 +647,7 @@
   <div class="modal">
     <div class="card-title">
       <span id="modal-menu-title">Kustomisasi Pesanan</span>
-      <button class="btn-reset" onclick="closeModal()">✕</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
     </div>
     <div class="form-group">
       <label>Penyajian</label>
@@ -730,8 +683,12 @@
 <div id="toast" class="toast"></div>
 
 <script>
-  // ==================== INITIAL DATA SEED ====================
+  // ==================== DATABASE & USERS ====================
   const defaultState = {
+    users: [
+      { username: 'barista', password: '123', name: 'Farrel (Barista)', role: 'barista' },
+      { username: 'admin', password: '123', name: 'Galang (Manajer)', role: 'admin' }
+    ],
     ingredients: [
       { id: 1, name: 'Biji Kopi Arabica', unit: 'gr', stock: 1200, min: 400 },
       { id: 2, name: 'Susu Fresh Milk', unit: 'ml', stock: 3500, min: 1000 },
@@ -745,40 +702,28 @@
         name: 'Es Kopi Susu Anggana',
         category: 'Kopi',
         price: 24000,
-        recipes: [
-          { ingId: 1, qty: 18 },
-          { ingId: 2, qty: 120 },
-          { ingId: 3, qty: 25 }
-        ]
+        recipes: [{ ingId: 1, qty: 18 }, { ingId: 2, qty: 120 }, { ingId: 3, qty: 25 }]
       },
       {
         id: 102,
         name: 'Iced Americano',
         category: 'Kopi',
         price: 20000,
-        recipes: [
-          { ingId: 1, qty: 18 }
-        ]
+        recipes: [{ ingId: 1, qty: 18 }]
       },
       {
         id: 103,
         name: 'Matcha Latte',
         category: 'Non-Kopi',
         price: 28000,
-        recipes: [
-          { ingId: 4, qty: 15 },
-          { ingId: 2, qty: 150 }
-        ]
+        recipes: [{ ingId: 4, qty: 15 }, { ingId: 2, qty: 150 }]
       },
       {
         id: 104,
         name: 'Oat Cappuccino',
         category: 'Kopi',
         price: 30000,
-        recipes: [
-          { ingId: 1, qty: 18 },
-          { ingId: 5, qty: 150 }
-        ]
+        recipes: [{ ingId: 1, qty: 18 }, { ingId: 5, qty: 150 }]
       }
     ],
     vouchers: [
@@ -788,7 +733,7 @@
     orders: [
       {
         id: 1001,
-        customer: 'Galang - Meja 02',
+        customer: 'Aldino - Meja 02',
         items: [{ menuId: 101, name: 'Es Kopi Susu Anggana', qty: 2, custom: 'Iced, Less Sugar', subtotal: 48000 }],
         discount: 0,
         total: 48000,
@@ -797,33 +742,25 @@
       },
       {
         id: 1002,
-        customer: 'Aldino - Takeaway',
+        customer: 'Raihan - Takeaway',
         items: [{ menuId: 103, name: 'Matcha Latte', qty: 1, custom: 'Iced, Normal Sugar', subtotal: 28000 }],
         discount: 0,
         total: 28000,
         status: 'Pending',
         stockDeducted: false
       }
-    ],
-    logs: []
+    ]
   };
 
-  let state = JSON.parse(localStorage.getItem('anggana_pos_state')) || JSON.parse(JSON.stringify(defaultState));
+  let state = JSON.parse(localStorage.getItem('anggana_pos_v2')) || JSON.parse(JSON.stringify(defaultState));
+  let currentUser = JSON.parse(sessionStorage.getItem('anggana_auth_user')) || null;
   let cart = [];
   let appliedVoucher = null;
   let selectedMenuId = null;
 
   function saveState() {
-    localStorage.setItem('anggana_pos_state', JSON.stringify(state));
+    localStorage.setItem('anggana_pos_v2', JSON.stringify(state));
     renderAll();
-  }
-
-  function resetDemoData() {
-    state = JSON.parse(JSON.stringify(defaultState));
-    cart = [];
-    appliedVoucher = null;
-    saveState();
-    showToast('Data demo berhasil di-reset ke awal!');
   }
 
   function formatRp(num) {
@@ -837,12 +774,67 @@
     setTimeout(() => { t.style.display = 'none'; }, 3200);
   }
 
-  // ==================== NAVIGATION ====================
-  function switchRole(role, btn) {
-    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+  // ==================== AUTH & ROUTING ====================
+  function showView(viewId) {
     document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-    document.getElementById('view-' + role).classList.add('active');
+    document.getElementById(viewId).classList.add('active');
+    renderHeader();
+  }
+
+  function renderHeader() {
+    const container = document.getElementById('header-controls');
+    if (!currentUser) {
+      container.innerHTML = `
+        <span class="user-badge">Mode: Pelanggan (Tamu)</span>
+        <button class="btn btn-sm" onclick="showView('view-login')">Login Staff / Admin</button>
+      `;
+    } else {
+      const roleLabel = currentUser.role === 'admin' ? 'Admin / Manajer' : 'Barista / KDS';
+      container.innerHTML = `
+        <span class="user-badge">${currentUser.name} • ${roleLabel}</span>
+        <button class="btn btn-danger btn-sm" onclick="handleLogout()">Logout</button>
+      `;
+    }
+  }
+
+  function handleLogin() {
+    const uname = document.getElementById('login-username').value.trim().toLowerCase();
+    const pass = document.getElementById('login-password').value.trim();
+
+    const found = state.users.find(u => u.username === uname && u.password === pass);
+    if (!found) {
+      return showToast('Username atau password salah!');
+    }
+
+    currentUser = found;
+    sessionStorage.setItem('anggana_auth_user', JSON.stringify(currentUser));
+    document.getElementById('login-username').value = '';
+    document.getElementById('login-password').value = '';
+
+    showToast(`Selamat datang, ${currentUser.name}!`);
+    routeByRole();
+  }
+
+  function handleLogout() {
+    currentUser = null;
+    sessionStorage.removeItem('anggana_auth_user');
+    showToast('Anda telah logout.');
+    showView('view-customer');
+    renderAll();
+  }
+
+  function backToGuest() {
+    showView('view-customer');
+  }
+
+  function routeByRole() {
+    if (!currentUser) {
+      showView('view-customer');
+    } else if (currentUser.role === 'barista') {
+      showView('view-barista');
+    } else if (currentUser.role === 'admin') {
+      showView('view-admin');
+    }
     renderAll();
   }
 
@@ -947,7 +939,7 @@
           </div>
           <div style="display:flex; align-items:center; gap:0.5rem;">
             <span style="font-weight:600; font-size:0.85rem;">${formatRp(item.subtotal)}</span>
-            <button class="btn-reset" onclick="removeCartItem(${idx})">✕</button>
+            <button class="btn btn-outline btn-sm" style="padding:0.2rem 0.5rem;" onclick="removeCartItem(${idx})">✕</button>
           </div>
         </div>
       `).join('');
@@ -1042,9 +1034,15 @@
           </div>
 
           <div>
-            <div style="font-size:0.85rem; font-weight:700; margin-bottom:0.6rem;">Total: ${formatRp(o.total)}</div>
+            <div style="font-size:0.85rem; font-weight:700; margin-bottom:0.5rem;">Total: ${formatRp(o.total)} ${o.discount > 0 ? `(Diskon ${formatRp(o.discount)})` : ''}</div>
+            ${o.discount === 0 ? `
+              <div style="display:flex; gap:0.4rem; margin-bottom:0.6rem;">
+                <input type="text" id="pos-voucher-${o.id}" placeholder="Input Voucher" style="padding:0.35rem 0.5rem; font-size:0.78rem;">
+                <button class="btn btn-outline btn-sm" onclick="applyPosVoucher(${o.id})">Diskon</button>
+              </div>
+            ` : ''}
             <div style="display:flex; gap:0.5rem;">
-              ${o.status === 'Pending' ? `<button class="btn btn-sm" style="flex:1;" onclick="updateOrderStatus(${o.id}, 'Diproses')">Proses Pesanan</button>` : ''}
+              ${o.status === 'Pending' ? `<button class="btn btn-sm" style="flex:1;" onclick="updateOrderStatus(${o.id}, 'Diproses')">Proses</button>` : ''}
               <button class="btn btn-success btn-sm" style="flex:1;" onclick="updateOrderStatus(${o.id}, 'Selesai')">Selesai & Potong Stok</button>
             </div>
           </div>
@@ -1052,7 +1050,6 @@
       `).join('');
     }
 
-    // Low stock banner
     const lowItems = state.ingredients.filter(i => i.stock <= i.min);
     const banner = document.getElementById('low-stock-banner');
     if (lowItems.length > 0) {
@@ -1063,22 +1060,36 @@
     }
   }
 
+  function applyPosVoucher(orderId) {
+    const order = state.orders.find(o => o.id === orderId);
+    const code = document.getElementById(`pos-voucher-${orderId}`).value.trim().toUpperCase();
+    const found = state.vouchers.find(v => v.code === code);
+    if (!found || !order) return showToast('Kode voucher tidak berlaku!');
+
+    const subtotal = order.items.reduce((s, i) => s + i.subtotal, 0);
+    const discount = found.type === 'percent'
+      ? Math.round(subtotal * (found.value / 100))
+      : Math.min(subtotal, found.value);
+
+    order.discount = discount;
+    order.total = subtotal - discount;
+    saveState();
+    showToast(`Voucher ${found.code} berhasil diterapkan ke Order #${orderId}!`);
+  }
+
   function updateOrderStatus(orderId, newStatus) {
     const order = state.orders.find(o => o.id === orderId);
     if (!order) return;
 
     order.status = newStatus;
 
-    // Auto deduct ingredients via BOM when status becomes Selesai
     if (newStatus === 'Selesai' && !order.stockDeducted) {
       order.items.forEach(item => {
         const menu = state.menus.find(m => m.id === item.menuId);
         if (menu) {
           menu.recipes.forEach(rec => {
             const ing = state.ingredients.find(i => i.id === rec.ingId);
-            if (ing) {
-              ing.stock = Math.max(0, ing.stock - (rec.qty * item.qty));
-            }
+            if (ing) ing.stock = Math.max(0, ing.stock - (rec.qty * item.qty));
           });
         }
       });
@@ -1098,7 +1109,6 @@
     document.getElementById('stat-revenue').textContent = formatRp(revenue);
     document.getElementById('stat-orders').textContent = completed.length;
 
-    // Top menu calculation
     const counts = {};
     completed.forEach(o => o.items.forEach(it => {
       counts[it.name] = (counts[it.name] || 0) + it.qty;
@@ -1109,7 +1119,6 @@
     const lowCount = state.ingredients.filter(i => i.stock <= i.min).length;
     document.getElementById('stat-low-stock').textContent = `${lowCount} Bahan`;
 
-    // Render Orders Table (with Void)
     document.getElementById('admin-orders-table').innerHTML = state.orders.map(o => `
       <tr>
         <td>#${o.id}</td>
@@ -1123,7 +1132,6 @@
       </tr>
     `).join('');
 
-    // Render Inventory Table & Selects
     document.getElementById('inventory-table').innerHTML = state.ingredients.map(i => `
       <tr>
         <td><strong>${i.name}</strong></td>
@@ -1139,7 +1147,6 @@
     document.getElementById('new-recipe-ing1').innerHTML = ingOptions;
     document.getElementById('new-recipe-ing2').innerHTML = '<option value="">-- Tidak Ada --</option>' + ingOptions;
 
-    // Render Menu & BOM Table
     document.getElementById('admin-menu-table').innerHTML = state.menus.map(m => {
       const recipeText = m.recipes.map(r => {
         const ing = state.ingredients.find(i => i.id === r.ingId);
@@ -1160,7 +1167,6 @@
     const order = state.orders.find(o => o.id === orderId);
     if (!order || order.status === 'Batal') return;
 
-    // Rollback stock if already deducted
     if (order.stockDeducted) {
       order.items.forEach(item => {
         const menu = state.menus.find(m => m.id === item.menuId);
@@ -1222,14 +1228,7 @@
     const recipes = [{ ingId: ing1, qty: qty1 }];
     if (ing2 && qty2 > 0) recipes.push({ ingId: ing2, qty: qty2 });
 
-    state.menus.push({
-      id: Date.now(),
-      name,
-      category,
-      price,
-      recipes
-    });
-
+    state.menus.push({ id: Date.now(), name, category, price, recipes });
     document.getElementById('new-menu-name').value = '';
     document.getElementById('new-menu-price').value = '';
     document.getElementById('new-recipe-qty1').value = '';
@@ -1244,11 +1243,10 @@
     showToast('Menu & resep berhasil dihapus dari katalog.');
   }
 
-  function runAiPrediction() {
+  function runAiPrediction(notify = false) {
     const completed = state.orders.filter(o => o.status === 'Selesai');
     const usageMap = {};
 
-    // Hitung total pemakaian historis dari order selesai
     completed.forEach(o => {
       o.items.forEach(it => {
         const menu = state.menus.find(m => m.id === it.menuId);
@@ -1263,7 +1261,6 @@
     const tbody = document.getElementById('ai-prediction-table');
     tbody.innerHTML = state.ingredients.map(ing => {
       const baseUsage = usageMap[ing.id] || 150;
-      // Simulasi proyeksi 7 hari ke depan dengan faktor tren akhir pekan (+25%)
       const projected7Days = Math.round(baseUsage * 4.5 * 1.25);
       const recommendedOrder = Math.max(0, (projected7Days + ing.min) - ing.stock);
       const isUrgent = ing.stock <= ing.min || recommendedOrder > projected7Days * 0.6;
@@ -1279,20 +1276,21 @@
       `;
     }).join('');
 
-    showToast('Analisis prediksi kebutuhan AI berhasil diperbarui!');
+    if (notify) showToast('Analisis prediksi kebutuhan AI berhasil diperbarui!');
   }
 
   function renderAll() {
+    renderHeader();
     renderCustomerMenus();
     renderCart();
     renderCustomerTracking();
     renderKds();
     renderAdminDashboard();
-    runAiPrediction();
+    runAiPrediction(false);
   }
 
-  // Boot app
-  renderAll();
+  // Initial Boot
+  routeByRole();
 </script>
 </body>
 </html>
