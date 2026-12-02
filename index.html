@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Cafe POS & AI — Cafe Anggana 61</title>
+  <style>
+    :root {
+      --bg-main: #0e1015;
+      --bg-card: #161922;
+      --bg-elevated: #1f2430;
+      --border: #2c3242;
+      --accent: #ff9500;
+      --accent-hover: #e08400;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --info: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #000;
+      font-weight: 800;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .role-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-main);
+      padding: 0.35rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .role-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+
+    .role-btn.active {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Menu Item Card */
+    .menu-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: border-color 0.2s;
+    }
+
+    .menu-card:hover {
+      border-color: var(--accent);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 99px;
+      font-weight: 600;
+      background: rgba(255, 149, 0, 0.15);
+      color: var(--accent);
+    }
+
+    .tag.success {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+    }
+
+    .tag.danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+    }
+
+    .tag.info {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--info);
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: transparent;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      background: var(--bg-elevated);
+    }
+
+    /* Admin Sub-nav */
+    .sub-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .sub-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(255, 149, 0, 0.08);
+    }
+
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 1.5rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--bg-elevated);
+      border-left: 4px solid var(--accent);
+      color: var(--text-main);
+      padding: 0.85rem 1.2rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      font-size: 0.88rem;
+      z-index: 200;
+      display: none;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-top: 0.35rem;
+    }
+
+    .kds-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .kds-card.processing {
+      border-top-color: var(--info);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-badge">POS + AI</div>
+    <h1>Cafe <span>Anggana 61</span></h1>
+  </div>
+
+  <div class="role-tabs">
+    <button class="role-btn active" onclick="switchRole('customer', this)">Pelanggan</button>
+    <button class="role-btn" onclick="switchRole('barista', this)">Barista / KDS</button>
+    <button class="role-btn" onclick="switchRole('admin', this)">Admin / Manajer</button>
+  </div>
+
+  <button class="btn-reset" onclick="resetDemoData()">Reset Data Demo</button>
+</header>
+
+<main>
+  <!-- ==================== VIEW 1: PELANGGAN ==================== -->
+  <section id="view-customer" class="view-section active">
+    <div class="grid-2">
+      <!-- Katalog Menu -->
+      <div class="card">
+        <div class="card-title">
+          <span>Katalog Menu Cafe Anggana 61</span>
+          <span class="tag">Self-Order / Kasir</span>
+        </div>
+        <div id="customer-menu-grid" class="grid-3"></div>
+      </div>
+
+      <!-- Keranjang & Checkout -->
+      <div class="card">
+        <div class="card-title">
+          <span>Keranjang Pesanan</span>
+          <span id="cart-count" class="tag info">0 Item</span>
+        </div>
+
+        <div class="form-group">
+          <label>Nama Pelanggan / Nomor Meja</label>
+          <input type="text" id="cust-name" placeholder="Contoh: Raihan - Meja 04" />
+        </div>
+
+        <div id="cart-items" style="margin-bottom: 1rem; max-height: 260px; overflow-y: auto;"></div>
+
+        <!-- Voucher -->
+        <div class="form-group" style="display: flex; gap: 0.5rem;">
+          <input type="text" id="cust-voucher" placeholder="Kode Voucher (coba: ANGGANA20)" />
+          <button class="btn btn-outline btn-sm" onclick="applyCustomerVoucher()">Pakai</button>
+        </div>
+        <div id="voucher-feedback" style="font-size: 0.8rem; margin-bottom: 0.8rem;"></div>
+
+        <div style="border-top: 1px solid var(--border); padding-top: 0.85rem; margin-bottom: 1rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">Rp 0</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--success); margin-bottom: 0.4rem;">
+            <span>Diskon Voucher</span>
+            <span id="cart-discount">- Rp 0</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 800;">
+            <span>Total Tagihan</span>
+            <span id="cart-total" style="color: var(--accent);">Rp 0</span>
+          </div>
+        </div>
+
+        <button class="btn" style="width: 100%;" onclick="submitCustomerOrder()">Kirim Pesanan ke Barista</button>
+
+        <!-- Tracking Status Pesanan Pelanggan -->
+        <div style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+          <div class="card-title" style="font-size: 0.9rem;">Status Pesanan Terakhir</div>
+          <div id="customer-order-status" style="font-size: 0.84rem; color: var(--text-muted);">Belum ada pesanan aktif.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: BARISTA / KDS ==================== -->
+  <section id="view-barista" class="view-section">
+    <div id="low-stock-banner" style="display:none; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 1.25rem; font-size: 0.88rem;"></div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Kitchen Display System (KDS) — Antrean Pesanan Aktif</span>
+        <span class="tag">Auto-Deduct Stok Resep (BOM)</span>
+      </div>
+      <div id="kds-grid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: ADMIN / MANAJER ==================== -->
+  <section id="view-admin" class="view-section">
+    <!-- Ringkasan Statistik -->
+    <div class="grid-4">
+      <div class="card">
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Total Pendapatan (Selesai)</div>
+        <div class="stat-val" id="stat-revenue" style="color: var(--success);">Rp 0</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Pesanan Selesai</div>
+        <div class="stat-val" id="stat-orders">0</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Menu Terlaris</div>
+        <div class="stat-val" id="stat-top-menu" style="font-size: 1.15rem; color: var(--accent);">-</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Peringatan Stok Menipis</div>
+        <div class="stat-val" id="stat-low-stock" style="color: var(--danger);">0 Bahan</div>
+      </div>
+    </div>
+
+    <!-- Navigasi Modul Admin -->
+    <div class="sub-tabs">
+      <button class="sub-btn active" onclick="switchAdminPanel('panel-reports', this)">Laporan Penjualan & Void</button>
+      <button class="sub-btn" onclick="switchAdminPanel('panel-ai', this)">Prediksi Kebutuhan Bahan (AI)</button>
+      <button class="sub-btn" onclick="switchAdminPanel('panel-inventory', this)">Stok & Opname Bahan Baku</button>
+      <button class="sub-btn" onclick="switchAdminPanel('panel-menus', this)">Manajemen Menu & Resep</button>
+    </div>
+
+    <!-- Panel 1: Laporan & Void -->
+    <div id="panel-reports" class="admin-panel active card">
+      <div class="card-title">
+        <span>Riwayat Transaksi & Otorisasi Pembatalan (Void)</span>
+        <span class="tag info">Rollback Stok Otomatis</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pelanggan</th>
+              <th>Item Pesanan</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-orders-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Panel 2: AI Prediction -->
+    <div id="panel-ai" class="admin-panel card">
+      <div class="card-title">
+        <span>AI Insights — Prediksi Restock Bahan Baku Mingguan</span>
+        <button class="btn btn-sm" onclick="runAiPrediction()">Jalankan Analisis AI</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Modul AI menghitung tren pemakaian bahan baku dari transaksi selesai dan membandingkannya dengan sisa stok di gudang untuk mencegah <em>stockout</em>.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bahan Baku</th>
+              <th>Stok Saat Ini</th>
+              <th>Estimasi Pemakaian 7 Hari</th>
+              <th>Rekomendasi Belanja AI</th>
+              <th>Prioritas</th>
+            </tr>
+          </thead>
+          <tbody id="ai-prediction-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Panel 3: Inventaris & Opname -->
+    <div id="panel-inventory" class="admin-panel">
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <!-- Input Barang Masuk -->
+        <div class="card">
+          <div class="card-title">Input Bahan Baku Masuk (Restock)</div>
+          <div class="form-group">
+            <label>Pilih Bahan Baku</label>
+            <select id="restock-ing-id"></select>
+          </div>
+          <div class="form-group">
+            <label>Jumlah Masuk</label>
+            <input type="number" id="restock-qty" placeholder="Contoh: 1000" />
+          </div>
+          <button class="btn btn-success btn-sm" onclick="submitRestock()">Tambah Stok Masuk</button>
+        </div>
+
+        <!-- Stock Opname -->
+        <div class="card">
+          <div class="card-title">Update Stok Fisik (Stock Opname)</div>
+          <div class="form-group">
+            <label>Pilih Bahan Baku</label>
+            <select id="opname-ing-id"></select>
+          </div>
+          <div class="form-group">
+            <label>Stok Fisik Riil di Gudang</label>
+            <input type="number" id="opname-qty" placeholder="Masukkan angka fisik aktual" />
+          </div>
+          <div class="form-group">
+            <label>Keterangan Selisih</label>
+            <input type="text" id="opname-note" placeholder="Contoh: Susu tumpah / penyesuaian opname" />
+          </div>
+          <button class="btn btn-sm" onclick="submitOpname()">Sinkronkan Stok Fisik</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Daftar Stok Bahan Baku & Log Pergerakan</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Bahan</th>
+                <th>Stok Saat Ini</th>
+                <th>Batas Minimum</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4: Manajemen Menu & Resep -->
+    <div id="panel-menus" class="admin-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Tambah Menu & Takaran Resep (BOM)</div>
+          <div class="form-group">
+            <label>Nama Menu</label>
+            <input type="text" id="new-menu-name" placeholder="Contoh: Caramel Macchiato" />
+          </div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="new-menu-cat">
+              <option value="Kopi">Kopi</option>
+              <option value="Non-Kopi">Non-Kopi</option>
+              <option value="Makanan">Makanan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Harga Jual (Rp)</label>
+            <input type="number" id="new-menu-price" placeholder="28000" />
+          </div>
+          <div class="form-group">
+            <label>Bahan Baku Utama & Takaran per Porsi</label>
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <select id="new-recipe-ing1"></select>
+              <input type="number" id="new-recipe-qty1" placeholder="Takaran (gr/ml)" />
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <select id="new-recipe-ing2"></select>
+              <input type="number" id="new-recipe-qty2" placeholder="Opsional (gr/ml)" />
+            </div>
+          </div>
+          <button class="btn" onclick="addNewMenu()">Simpan Menu & Resep</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Daftar Menu & Komposisi Resep</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Menu</th>
+                  <th>Harga</th>
+                  <th>Resep (BOM)</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-menu-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Kustomisasi Menu -->
+<div id="custom-modal" class="modal-backdrop">
+  <div class="modal">
+    <div class="card-title">
+      <span id="modal-menu-title">Kustomisasi Pesanan</span>
+      <button class="btn-reset" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label>Penyajian</label>
+      <select id="opt-temp">
+        <option value="Iced">Iced (Dingin)</option>
+        <option value="Hot">Hot (Panas)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Tingkat Kemanisan</label>
+      <select id="opt-sugar">
+        <option value="Normal Sugar">Normal Sugar</option>
+        <option value="Less Sugar">Less Sugar</option>
+        <option value="No Sugar">No Sugar</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Tambahan (Add-on)</label>
+      <select id="opt-addon">
+        <option value="0|Tanpa Add-on">Tanpa Add-on</option>
+        <option value="5000|Extra Espresso Shot">Extra Espresso Shot (+Rp 5.000)</option>
+        <option value="6000|Ganti Oat Milk">Ganti Oat Milk (+Rp 6.000)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Jumlah (Qty)</label>
+      <input type="number" id="opt-qty" value="1" min="1" />
+    </div>
+    <button class="btn" style="width: 100%;" onclick="confirmAddToCart()">Tambah ke Keranjang</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  // ==================== INITIAL DATA SEED ====================
+  const defaultState = {
+    ingredients: [
+      { id: 1, name: 'Biji Kopi Arabica', unit: 'gr', stock: 1200, min: 400 },
+      { id: 2, name: 'Susu Fresh Milk', unit: 'ml', stock: 3500, min: 1000 },
+      { id: 3, name: 'Gula Aren Cair', unit: 'ml', stock: 900, min: 300 },
+      { id: 4, name: 'Bubuk Matcha', unit: 'gr', stock: 320, min: 250 },
+      { id: 5, name: 'Susu Oat (Oat Milk)', unit: 'ml', stock: 1500, min: 500 }
+    ],
+    menus: [
+      {
+        id: 101,
+        name: 'Es Kopi Susu Anggana',
+        category: 'Kopi',
+        price: 24000,
+        recipes: [
+          { ingId: 1, qty: 18 },
+          { ingId: 2, qty: 120 },
+          { ingId: 3, qty: 25 }
+        ]
+      },
+      {
+        id: 102,
+        name: 'Iced Americano',
+        category: 'Kopi',
+        price: 20000,
+        recipes: [
+          { ingId: 1, qty: 18 }
+        ]
+      },
+      {
+        id: 103,
+        name: 'Matcha Latte',
+        category: 'Non-Kopi',
+        price: 28000,
+        recipes: [
+          { ingId: 4, qty: 15 },
+          { ingId: 2, qty: 150 }
+        ]
+      },
+      {
+        id: 104,
+        name: 'Oat Cappuccino',
+        category: 'Kopi',
+        price: 30000,
+        recipes: [
+          { ingId: 1, qty: 18 },
+          { ingId: 5, qty: 150 }
+        ]
+      }
+    ],
+    vouchers: [
+      { code: 'ANGGANA20', type: 'percent', value: 20 },
+      { code: 'HEMAT5K', type: 'nominal', value: 5000 }
+    ],
+    orders: [
+      {
+        id: 1001,
+        customer: 'Galang - Meja 02',
+        items: [{ menuId: 101, name: 'Es Kopi Susu Anggana', qty: 2, custom: 'Iced, Less Sugar', subtotal: 48000 }],
+        discount: 0,
+        total: 48000,
+        status: 'Selesai',
+        stockDeducted: true
+      },
+      {
+        id: 1002,
+        customer: 'Aldino - Takeaway',
+        items: [{ menuId: 103, name: 'Matcha Latte', qty: 1, custom: 'Iced, Normal Sugar', subtotal: 28000 }],
+        discount: 0,
+        total: 28000,
+        status: 'Pending',
+        stockDeducted: false
+      }
+    ],
+    logs: []
+  };
+
+  let state = JSON.parse(localStorage.getItem('anggana_pos_state')) || JSON.parse(JSON.stringify(defaultState));
+  let cart = [];
+  let appliedVoucher = null;
+  let selectedMenuId = null;
+
+  function saveState() {
+    localStorage.setItem('anggana_pos_state', JSON.stringify(state));
+    renderAll();
+  }
+
+  function resetDemoData() {
+    state = JSON.parse(JSON.stringify(defaultState));
+    cart = [];
+    appliedVoucher = null;
+    saveState();
+    showToast('Data demo berhasil di-reset ke awal!');
+  }
+
+  function formatRp(num) {
+    return 'Rp ' + Number(num).toLocaleString('id-ID');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3200);
+  }
+
+  // ==================== NAVIGATION ====================
+  function switchRole(role, btn) {
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('view-' + role).classList.add('active');
+    renderAll();
+  }
+
+  function switchAdminPanel(panelId, btn) {
+    document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(panelId).classList.add('active');
+  }
+
+  // ==================== CUSTOMER LOGIC ====================
+  function checkMenuAvailability(menu) {
+    return menu.recipes.every(r => {
+      const ing = state.ingredients.find(i => i.id === r.ingId);
+      return ing && ing.stock >= r.qty;
+    });
+  }
+
+  function renderCustomerMenus() {
+    const grid = document.getElementById('customer-menu-grid');
+    grid.innerHTML = state.menus.map(m => {
+      const available = checkMenuAvailability(m);
+      return `
+        <div class="menu-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <span class="tag">${m.category}</span>
+              ${available ? '<span class="tag success">Tersedia</span>' : '<span class="tag danger">Stok Habis</span>'}
+            </div>
+            <h3 style="font-size:0.98rem; margin-bottom:0.25rem;">${m.name}</h3>
+            <div class="price">${formatRp(m.price)}</div>
+          </div>
+          <button class="btn btn-sm" ${!available ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''} onclick="openCustomModal(${m.id})">
+            + Pilih & Kustomisasi
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openCustomModal(menuId) {
+    selectedMenuId = menuId;
+    const menu = state.menus.find(m => m.id === menuId);
+    document.getElementById('modal-menu-title').textContent = menu.name;
+    document.getElementById('opt-qty').value = 1;
+    document.getElementById('custom-modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('custom-modal').classList.remove('open');
+  }
+
+  function confirmAddToCart() {
+    const menu = state.menus.find(m => m.id === selectedMenuId);
+    const temp = document.getElementById('opt-temp').value;
+    const sugar = document.getElementById('opt-sugar').value;
+    const [addonPriceStr, addonName] = document.getElementById('opt-addon').value.split('|');
+    const qty = Math.max(1, parseInt(document.getElementById('opt-qty').value) || 1);
+    const unitPrice = menu.price + parseInt(addonPriceStr);
+
+    cart.push({
+      menuId: menu.id,
+      name: menu.name,
+      qty,
+      custom: `${temp}, ${sugar}, ${addonName}`,
+      subtotal: unitPrice * qty
+    });
+
+    closeModal();
+    renderCart();
+    showToast(`${menu.name} ditambahkan ke keranjang`);
+  }
+
+  function applyCustomerVoucher() {
+    const code = document.getElementById('cust-voucher').value.trim().toUpperCase();
+    const found = state.vouchers.find(v => v.code === code);
+    const fb = document.getElementById('voucher-feedback');
+    if (found) {
+      appliedVoucher = found;
+      fb.style.color = 'var(--success)';
+      fb.textContent = `Voucher ${found.code} aktif!`;
+    } else {
+      appliedVoucher = null;
+      fb.style.color = 'var(--danger)';
+      fb.textContent = 'Kode voucher tidak valid.';
+    }
+    renderCart();
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cart-items');
+    document.getElementById('cart-count').textContent = `${cart.reduce((s, i) => s + i.qty, 0)} Item`;
+
+    if (cart.length === 0) {
+      container.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem; padding:1rem 0;">Keranjang masih kosong.</div>';
+    } else {
+      container.innerHTML = cart.map((item, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-weight:600; font-size:0.88rem;">${item.qty}x ${item.name}</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">${item.custom}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span style="font-weight:600; font-size:0.85rem;">${formatRp(item.subtotal)}</span>
+            <button class="btn-reset" onclick="removeCartItem(${idx})">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const subtotal = cart.reduce((sum, i) => sum + i.subtotal, 0);
+    let discount = 0;
+    if (appliedVoucher && subtotal > 0) {
+      discount = appliedVoucher.type === 'percent'
+        ? Math.round(subtotal * (appliedVoucher.value / 100))
+        : Math.min(subtotal, appliedVoucher.value);
+    }
+    const total = subtotal - discount;
+
+    document.getElementById('cart-subtotal').textContent = formatRp(subtotal);
+    document.getElementById('cart-discount').textContent = '- ' + formatRp(discount);
+    document.getElementById('cart-total').textContent = formatRp(total);
+  }
+
+  function removeCartItem(idx) {
+    cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function submitCustomerOrder() {
+    if (cart.length === 0) return showToast('Pilih menu terlebih dahulu!');
+    const custName = document.getElementById('cust-name').value.trim() || 'Pelanggan Umum';
+    const subtotal = cart.reduce((sum, i) => sum + i.subtotal, 0);
+    let discount = 0;
+    if (appliedVoucher) {
+      discount = appliedVoucher.type === 'percent'
+        ? Math.round(subtotal * (appliedVoucher.value / 100))
+        : Math.min(subtotal, appliedVoucher.value);
+    }
+
+    const newOrder = {
+      id: Math.floor(1000 + Math.random() * 9000),
+      customer: custName,
+      items: [...cart],
+      discount,
+      total: subtotal - discount,
+      status: 'Pending',
+      stockDeducted: false
+    };
+
+    state.orders.unshift(newOrder);
+    cart = [];
+    appliedVoucher = null;
+    document.getElementById('cust-voucher').value = '';
+    document.getElementById('voucher-feedback').textContent = '';
+    saveState();
+    showToast(`Pesanan #${newOrder.id} terkirim ke Barista!`);
+  }
+
+  function renderCustomerTracking() {
+    const latest = state.orders[0];
+    const box = document.getElementById('customer-order-status');
+    if (!latest) return;
+    box.innerHTML = `
+      <div style="background:var(--bg-elevated); padding:0.75rem; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong style="color:var(--text-main);">#${latest.id} — ${latest.customer}</strong>
+          <div style="font-size:0.78rem; margin-top:0.2rem;">Total: ${formatRp(latest.total)}</div>
+        </div>
+        <span class="tag ${latest.status === 'Selesai' ? 'success' : latest.status === 'Batal' ? 'danger' : 'info'}">${latest.status}</span>
+      </div>
+    `;
+  }
+
+  // ==================== BARISTA / KDS LOGIC ====================
+  function renderKds() {
+    const activeOrders = state.orders.filter(o => o.status === 'Pending' || o.status === 'Diproses');
+    const grid = document.getElementById('kds-grid');
+
+    if (activeOrders.length === 0) {
+      grid.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem;">Tidak ada antrean pesanan aktif saat ini.</div>';
+    } else {
+      grid.innerHTML = activeOrders.map(o => `
+        <div class="kds-card ${o.status === 'Diproses' ? 'processing' : ''}">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <strong>Order #${o.id}</strong>
+              <span class="tag ${o.status === 'Diproses' ? 'info' : ''}">${o.status}</span>
+            </div>
+            <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0.6rem;">${o.customer}</div>
+            ${o.items.map(it => `
+              <div style="padding:0.4rem 0; border-top:1px dashed var(--border); font-size:0.85rem;">
+                <div><strong>${it.qty}x ${it.name}</strong></div>
+                <div style="font-size:0.76rem; color:var(--accent);">${it.custom}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div>
+            <div style="font-size:0.85rem; font-weight:700; margin-bottom:0.6rem;">Total: ${formatRp(o.total)}</div>
+            <div style="display:flex; gap:0.5rem;">
+              ${o.status === 'Pending' ? `<button class="btn btn-sm" style="flex:1;" onclick="updateOrderStatus(${o.id}, 'Diproses')">Proses Pesanan</button>` : ''}
+              <button class="btn btn-success btn-sm" style="flex:1;" onclick="updateOrderStatus(${o.id}, 'Selesai')">Selesai & Potong Stok</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Low stock banner
+    const lowItems = state.ingredients.filter(i => i.stock <= i.min);
+    const banner = document.getElementById('low-stock-banner');
+    if (lowItems.length > 0) {
+      banner.style.display = 'block';
+      banner.innerHTML = `<strong>Peringatan Stok Menipis:</strong> ${lowItems.map(i => `${i.name} (sisa ${i.stock} ${i.unit})`).join(', ')}`;
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  function updateOrderStatus(orderId, newStatus) {
+    const order = state.orders.find(o => o.id === orderId);
+    if (!order) return;
+
+    order.status = newStatus;
+
+    // Auto deduct ingredients via BOM when status becomes Selesai
+    if (newStatus === 'Selesai' && !order.stockDeducted) {
+      order.items.forEach(item => {
+        const menu = state.menus.find(m => m.id === item.menuId);
+        if (menu) {
+          menu.recipes.forEach(rec => {
+            const ing = state.ingredients.find(i => i.id === rec.ingId);
+            if (ing) {
+              ing.stock = Math.max(0, ing.stock - (rec.qty * item.qty));
+            }
+          });
+        }
+      });
+      order.stockDeducted = true;
+      showToast(`Order #${orderId} selesai! Stok bahan baku otomatis terpotong.`);
+    } else {
+      showToast(`Status Order #${orderId} diubah menjadi ${newStatus}.`);
+    }
+
+    saveState();
+  }
+
+  // ==================== ADMIN / MANAJER LOGIC ====================
+  function renderAdminDashboard() {
+    const completed = state.orders.filter(o => o.status === 'Selesai');
+    const revenue = completed.reduce((s, o) => s + o.total, 0);
+    document.getElementById('stat-revenue').textContent = formatRp(revenue);
+    document.getElementById('stat-orders').textContent = completed.length;
+
+    // Top menu calculation
+    const counts = {};
+    completed.forEach(o => o.items.forEach(it => {
+      counts[it.name] = (counts[it.name] || 0) + it.qty;
+    }));
+    const topMenu = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    document.getElementById('stat-top-menu').textContent = topMenu ? `${topMenu[0]} (${topMenu[1]}x)` : '-';
+
+    const lowCount = state.ingredients.filter(i => i.stock <= i.min).length;
+    document.getElementById('stat-low-stock').textContent = `${lowCount} Bahan`;
+
+    // Render Orders Table (with Void)
+    document.getElementById('admin-orders-table').innerHTML = state.orders.map(o => `
+      <tr>
+        <td>#${o.id}</td>
+        <td>${o.customer}</td>
+        <td>${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</td>
+        <td>${formatRp(o.total)}</td>
+        <td><span class="tag ${o.status === 'Selesai' ? 'success' : o.status === 'Batal' ? 'danger' : 'info'}">${o.status}</span></td>
+        <td>
+          ${o.status !== 'Batal' ? `<button class="btn btn-danger btn-sm" onclick="voidOrder(${o.id})">Void / Batal</button>` : '<span style="color:var(--text-muted); font-size:0.78rem;">Sudah Batal</span>'}
+        </td>
+      </tr>
+    `).join('');
+
+    // Render Inventory Table & Selects
+    document.getElementById('inventory-table').innerHTML = state.ingredients.map(i => `
+      <tr>
+        <td><strong>${i.name}</strong></td>
+        <td>${i.stock} ${i.unit}</td>
+        <td>${i.min} ${i.unit}</td>
+        <td>${i.stock <= i.min ? '<span class="tag danger">Stok Menipis</span>' : '<span class="tag success">Aman</span>'}</td>
+      </tr>
+    `).join('');
+
+    const ingOptions = state.ingredients.map(i => `<option value="${i.id}">${i.name} (${i.unit})</option>`).join('');
+    document.getElementById('restock-ing-id').innerHTML = ingOptions;
+    document.getElementById('opname-ing-id').innerHTML = ingOptions;
+    document.getElementById('new-recipe-ing1').innerHTML = ingOptions;
+    document.getElementById('new-recipe-ing2').innerHTML = '<option value="">-- Tidak Ada --</option>' + ingOptions;
+
+    // Render Menu & BOM Table
+    document.getElementById('admin-menu-table').innerHTML = state.menus.map(m => {
+      const recipeText = m.recipes.map(r => {
+        const ing = state.ingredients.find(i => i.id === r.ingId);
+        return ing ? `${ing.name}: ${r.qty}${ing.unit}` : '';
+      }).join(', ');
+      return `
+        <tr>
+          <td><strong>${m.name}</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">${m.category}</span></td>
+          <td>${formatRp(m.price)}</td>
+          <td style="font-size:0.8rem;">${recipeText}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteMenu(${m.id})">Hapus</button></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function voidOrder(orderId) {
+    const order = state.orders.find(o => o.id === orderId);
+    if (!order || order.status === 'Batal') return;
+
+    // Rollback stock if already deducted
+    if (order.stockDeducted) {
+      order.items.forEach(item => {
+        const menu = state.menus.find(m => m.id === item.menuId);
+        if (menu) {
+          menu.recipes.forEach(rec => {
+            const ing = state.ingredients.find(i => i.id === rec.ingId);
+            if (ing) ing.stock += (rec.qty * item.qty);
+          });
+        }
+      });
+      order.stockDeducted = false;
+    }
+
+    order.status = 'Batal';
+    saveState();
+    showToast(`Transaksi #${orderId} dibatalkan & stok bahan baku dikembalikan (Rollback).`);
+  }
+
+  function submitRestock() {
+    const ingId = parseInt(document.getElementById('restock-ing-id').value);
+    const qty = parseFloat(document.getElementById('restock-qty').value);
+    if (!qty || qty <= 0) return showToast('Masukkan jumlah restock yang valid!');
+
+    const ing = state.ingredients.find(i => i.id === ingId);
+    ing.stock += qty;
+    document.getElementById('restock-qty').value = '';
+    saveState();
+    showToast(`Berhasil menambah ${qty} ${ing.unit} ${ing.name}.`);
+  }
+
+  function submitOpname() {
+    const ingId = parseInt(document.getElementById('opname-ing-id').value);
+    const qty = parseFloat(document.getElementById('opname-qty').value);
+    const note = document.getElementById('opname-note').value.trim();
+    if (isNaN(qty) || qty < 0) return showToast('Masukkan angka stok fisik yang valid!');
+    if (!note) return showToast('Harap isi keterangan selisih opname!');
+
+    const ing = state.ingredients.find(i => i.id === ingId);
+    ing.stock = qty;
+    document.getElementById('opname-qty').value = '';
+    document.getElementById('opname-note').value = '';
+    saveState();
+    showToast(`Stock opname ${ing.name} diperbarui menjadi ${qty} ${ing.unit}.`);
+  }
+
+  function addNewMenu() {
+    const name = document.getElementById('new-menu-name').value.trim();
+    const category = document.getElementById('new-menu-cat').value;
+    const price = parseFloat(document.getElementById('new-menu-price').value);
+    const ing1 = parseInt(document.getElementById('new-recipe-ing1').value);
+    const qty1 = parseFloat(document.getElementById('new-recipe-qty1').value);
+    const ing2 = parseInt(document.getElementById('new-recipe-ing2').value);
+    const qty2 = parseFloat(document.getElementById('new-recipe-qty2').value);
+
+    if (!name || !price || price <= 0 || !qty1 || qty1 <= 0) {
+      return showToast('Lengkapi nama menu, harga, dan takaran resep utama!');
+    }
+
+    const recipes = [{ ingId: ing1, qty: qty1 }];
+    if (ing2 && qty2 > 0) recipes.push({ ingId: ing2, qty: qty2 });
+
+    state.menus.push({
+      id: Date.now(),
+      name,
+      category,
+      price,
+      recipes
+    });
+
+    document.getElementById('new-menu-name').value = '';
+    document.getElementById('new-menu-price').value = '';
+    document.getElementById('new-recipe-qty1').value = '';
+    document.getElementById('new-recipe-qty2').value = '';
+    saveState();
+    showToast(`Menu "${name}" beserta resepnya berhasil ditambahkan!`);
+  }
+
+  function deleteMenu(menuId) {
+    state.menus = state.menus.filter(m => m.id !== menuId);
+    saveState();
+    showToast('Menu & resep berhasil dihapus dari katalog.');
+  }
+
+  function runAiPrediction() {
+    const completed = state.orders.filter(o => o.status === 'Selesai');
+    const usageMap = {};
+
+    // Hitung total pemakaian historis dari order selesai
+    completed.forEach(o => {
+      o.items.forEach(it => {
+        const menu = state.menus.find(m => m.id === it.menuId);
+        if (menu) {
+          menu.recipes.forEach(r => {
+            usageMap[r.ingId] = (usageMap[r.ingId] || 0) + (r.qty * it.qty);
+          });
+        }
+      });
+    });
+
+    const tbody = document.getElementById('ai-prediction-table');
+    tbody.innerHTML = state.ingredients.map(ing => {
+      const baseUsage = usageMap[ing.id] || 150;
+      // Simulasi proyeksi 7 hari ke depan dengan faktor tren akhir pekan (+25%)
+      const projected7Days = Math.round(baseUsage * 4.5 * 1.25);
+      const recommendedOrder = Math.max(0, (projected7Days + ing.min) - ing.stock);
+      const isUrgent = ing.stock <= ing.min || recommendedOrder > projected7Days * 0.6;
+
+      return `
+        <tr>
+          <td><strong>${ing.name}</strong></td>
+          <td>${ing.stock} ${ing.unit}</td>
+          <td>~${projected7Days} ${ing.unit}</td>
+          <td style="color:var(--accent); font-weight:700;">+${recommendedOrder} ${ing.unit}</td>
+          <td>${isUrgent ? '<span class="tag danger">Segera Restock</span>' : '<span class="tag success">Stok Cukup</span>'}</td>
+        </tr>
+      `;
+    }).join('');
+
+    showToast('Analisis prediksi kebutuhan AI berhasil diperbarui!');
+  }
+
+  function renderAll() {
+    renderCustomerMenus();
+    renderCart();
+    renderCustomerTracking();
+    renderKds();
+    renderAdminDashboard();
+    runAiPrediction();
+  }
+
+  // Boot app
+  renderAll();
+</script>
+</body>
+</html>
