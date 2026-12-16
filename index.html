@@ -23,8 +23,8 @@
 </head>
 <body class="min-h-screen antialiased">
 
-  <!-- ==================== 1. PORTAL LOGIN / REGISTER / GUEST ==================== -->
-  <div id="auth-portal" class="min-h-screen flex flex-col lg:flex-row">
+  <!-- ==================== 1. PORTAL LOGIN / REGISTER KHUSUS STAFF (ADMIN & BARISTA) ==================== -->
+  <div id="auth-portal" class="hidden min-h-screen flex-col lg:flex-row">
     <!-- Left Brand Panel -->
     <div class="lg:w-1/2 dark-espresso text-white p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden">
       <div class="relative z-10">
@@ -39,15 +39,15 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 mb-8">
-          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30">#anggana.61</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30">#anggana.61 • Staff Portal</span>
           <span id="cloud-status-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-stone-800 text-stone-300 border border-stone-700">Menghubungkan Cloud DB...</span>
         </div>
 
         <h1 class="font-serif-brand text-3xl lg:text-5xl font-bold leading-tight mb-5">
-          Nikmati Sajian Kopi &amp; Hidangan Terbaik di Grand Wisata
+          Portal Operasional Barista &amp; Manajemen Admin
         </h1>
         <p class="text-stone-300 text-sm lg:text-base leading-relaxed max-w-xl mb-10">
-          Pesan langsung dari meja atau konter dengan kustomisasi rasa favoritmu. Terintegrasi secara real-time dengan dapur barista dan manajemen stok Anggana.61 Coffee &amp; Resto.
+          Kelola antrean racikan KDS, kasir &amp; pembayaran pelanggan, stok bahan baku gudang, serta prediksi AI restock Anggana.61 Coffee &amp; Resto secara real-time.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
@@ -76,30 +76,30 @@
       </div>
     </div>
 
-    <!-- Right Auth Card -->
+    <!-- Right Auth Card (Admin & Barista Only) -->
     <div class="lg:w-1/2 flex items-center justify-center p-6 lg:p-12 bg-[#FAF8F5]">
       <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-stone-200/80 p-7 lg:p-9">
-        <!-- Quick Guest Banner -->
+        <!-- Back to Customer Menu Banner -->
         <div class="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl p-4 mb-6 flex items-center justify-between gap-3">
           <div>
-            <p class="text-sm font-bold text-stone-900">Ingin langsung pesan?</p>
-            <p class="text-xs text-stone-600">Order cepat tanpa perlu membuat akun.</p>
+            <p class="text-sm font-bold text-stone-900">Halaman Pelanggan (Kiosk)</p>
+            <p class="text-xs text-stone-600">Kembali ke katalog pemesanan menu tanpa login.</p>
           </div>
-          <button onclick="loginAsGuest()" class="shrink-0 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">
-            Masuk Tamu →
+          <button onclick="enterCustomerDirectly()" class="shrink-0 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+            ← Menu Customer
           </button>
         </div>
 
-        <!-- Tabs Login / Register -->
+        <!-- Tabs Login / Register Staff -->
         <div class="grid grid-cols-2 bg-stone-100 p-1 rounded-xl mb-6">
-          <button id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2 text-sm font-semibold rounded-lg bg-white text-stone-900 shadow-sm transition">Masuk Akun</button>
-          <button id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2 text-sm font-semibold rounded-lg text-stone-500 hover:text-stone-800 transition">Daftar Pelanggan</button>
+          <button id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2 text-sm font-semibold rounded-lg bg-white text-stone-900 shadow-sm transition">Masuk Staff</button>
+          <button id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2 text-sm font-semibold rounded-lg text-stone-500 hover:text-stone-800 transition">Daftar Staff</button>
         </div>
 
         <!-- Login Form -->
         <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Username</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Username Admin / Barista</label>
             <input id="login-username" type="text" required placeholder="Masukkan username" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#D4AF37]" />
           </div>
           <div>
@@ -108,44 +108,47 @@
           </div>
           <p id="login-error" class="text-xs text-red-600 font-medium hidden"></p>
           <button type="submit" class="w-full py-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#C5A028] text-stone-950 font-bold text-sm shadow-md transition">
-            Masuk ke Sistem
+            Masuk ke Sistem Operasional
           </button>
         </form>
 
-        <!-- Register Form -->
+        <!-- Register Form (Admin / Barista) -->
         <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4 hidden">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Nama Lengkap</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Nama Lengkap Staff</label>
             <input id="reg-name" type="text" required placeholder="Contoh: Rina Putri" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#D4AF37]" />
           </div>
           <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Peran (Role)</label>
+            <select id="reg-role" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-[#D4AF37]">
+              <option value="barista">Barista / Kasir</option>
+              <option value="admin">Admin / Manajer</option>
+            </select>
+          </div>
+          <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Username Baru</label>
-            <input id="reg-username" type="text" required placeholder="Contoh: rina_cust" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#D4AF37]" />
+            <input id="reg-username" type="text" required placeholder="Contoh: barista_rina" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#D4AF37]" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Password</label>
             <input id="reg-password" type="password" required placeholder="Minimal 6 karakter" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#D4AF37]" />
           </div>
           <button type="submit" class="w-full py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm transition">
-            Daftar &amp; Mulai Pesan
+            Daftar Akun Staff &amp; Masuk
           </button>
         </form>
 
-        <!-- Demo Quick Access -->
+        <!-- Demo Quick Access (Admin & Barista Only) -->
         <div class="mt-7 pt-5 border-t border-stone-200">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-3">Akses Cepat Akun Demo:</p>
-          <div class="grid grid-cols-3 gap-2.5">
-            <button type="button" onclick="quickFill('admin_raka','admin123')" class="text-left p-2.5 rounded-xl border border-stone-200 hover:border-[#D4AF37] hover:bg-amber-50/40 transition">
-              <p class="text-xs font-bold text-stone-800">Admin</p>
-              <p class="text-[11px] text-stone-500 truncate">admin_raka</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-3">Akses Cepat Akun Demo Staff:</p>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="quickFill('admin_raka','admin123')" class="text-left p-3 rounded-xl border border-stone-200 hover:border-[#D4AF37] hover:bg-amber-50/40 transition">
+              <p class="text-xs font-bold text-stone-800">Admin / Manajer</p>
+              <p class="text-[11px] text-stone-500 truncate">admin_raka • admin123</p>
             </button>
-            <button type="button" onclick="quickFill('barista_nadya','staff123')" class="text-left p-2.5 rounded-xl border border-stone-200 hover:border-[#D4AF37] hover:bg-amber-50/40 transition">
-              <p class="text-xs font-bold text-stone-800">Barista</p>
-              <p class="text-[11px] text-stone-500 truncate">barista_nadya</p>
-            </button>
-            <button type="button" onclick="quickFill('andini_cust','cust123')" class="text-left p-2.5 rounded-xl border border-stone-200 hover:border-[#D4AF37] hover:bg-amber-50/40 transition">
-              <p class="text-xs font-bold text-stone-800">Customer</p>
-              <p class="text-[11px] text-stone-500 truncate">andini_cust</p>
+            <button type="button" onclick="quickFill('barista_nadya','staff123')" class="text-left p-3 rounded-xl border border-stone-200 hover:border-[#D4AF37] hover:bg-amber-50/40 transition">
+              <p class="text-xs font-bold text-stone-800">Barista / Kasir</p>
+              <p class="text-[11px] text-stone-500 truncate">barista_nadya • staff123</p>
             </button>
           </div>
         </div>
@@ -154,7 +157,7 @@
   </div>
 
   <!-- ==================== 2. MAIN WORKSPACE SHELL ==================== -->
-  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+  <div id="app-shell" class="min-h-screen flex flex-col">
     <!-- Top Navbar -->
     <header class="dark-espresso text-white px-6 py-3.5 flex items-center justify-between sticky top-0 z-30 border-b border-white/10">
       <div class="flex items-center gap-4">
@@ -164,12 +167,7 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync
         </span>
       </div>
-      <div class="flex items-center gap-4">
-        <span id="user-display-name" class="text-sm text-stone-300 hidden sm:inline"></span>
-        <button onclick="logout()" class="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-red-500/20 hover:text-red-300 text-xs font-semibold transition">
-          Keluar
-        </button>
-      </div>
+      <div id="header-right-actions" class="flex items-center gap-3"></div>
     </header>
 
     <!-- Dynamic Role View Container -->
@@ -307,13 +305,12 @@
     let supabaseClient = null;
     let isCloudConnected = false;
 
-    // 2. INITIAL SEED DATABASE (MATCHING ALL IA NODES)
+    // 2. INITIAL SEED DATABASE
     const DEFAULT_STATE = {
       users: [
         { id: 'u1', username: 'admin_raka', password: 'admin123', name: 'Raka Pratama (Manajer)', role: 'admin' },
         { id: 'u2', username: 'barista_nadya', password: 'staff123', name: 'Nadya Putri (Head Barista)', role: 'barista' },
-        { id: 'u3', username: 'barista_dimas', password: 'staff123', name: 'Dimas Saputra (Barista)', role: 'barista' },
-        { id: 'u4', username: 'andini_cust', password: 'cust123', name: 'Andini Maharani', role: 'customer' }
+        { id: 'u3', username: 'barista_dimas', password: 'staff123', name: 'Dimas Saputra (Barista)', role: 'barista' }
       ],
       menus: [
         { id: 'm1', name: 'Kopi Susu Gula Aren 61', category: 'Signature Coffee', price: 24000, recipe: { 'Biji Kopi Arabica (gr)': 18, 'Susu Fresh Milk (ml)': 120, 'Gula Aren Cair (ml)': 25 } },
@@ -344,7 +341,7 @@
         {
           id: 'ORD-101',
           customerName: 'Andini Maharani (Meja 03)',
-          userId: 'u4',
+          userId: 'customer',
           items: [{ menuId: 'm1', name: 'Kopi Susu Gula Aren 61', qty: 2, price: 24000, custom: 'Less Sugar, Normal Ice' }],
           subtotal: 48000,
           voucherCode: 'ANGGANA10',
@@ -359,7 +356,7 @@
         {
           id: 'ORD-102',
           customerName: 'Tamu Walk-In (Meja 07)',
-          userId: 'guest',
+          userId: 'customer',
           items: [{ menuId: 'm5', name: 'Rice Bowl Chicken Sambal Matah', qty: 1, price: 34000, custom: 'Normal' }],
           subtotal: 34000,
           voucherCode: '',
@@ -375,7 +372,7 @@
     };
 
     let appState = JSON.parse(localStorage.getItem('anggana61_state')) || JSON.parse(JSON.stringify(DEFAULT_STATE));
-    let currentUser = null;
+    let currentUser = { id: 'customer', username: 'customer', name: 'Pelanggan Anggana.61', role: 'customer' };
     let cart = [];
     let activeVoucher = null;
     let selectedMenuForModal = null;
@@ -396,7 +393,10 @@
         if (error) throw error;
 
         if (data && data.data) {
-          appState = data.data;
+          appState = {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+            ...data.data
+          };
           localStorage.setItem('anggana61_state', JSON.stringify(appState));
         } else {
           await supabaseClient.from('app_state').upsert({ id: 1, data: appState, updated_at: new Date().toISOString() });
@@ -406,19 +406,25 @@
         supabaseClient.channel('public:app_state')
           .on('postgres_changes', { event: '*', schema: 'public', table: 'app_state', filter: 'id=eq.1' }, payload => {
             if (payload.new && payload.new.data) {
-              appState = payload.new.data;
+              appState = {
+                ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+                ...payload.new.data
+              };
               localStorage.setItem('anggana61_state', JSON.stringify(appState));
               if (currentUser) renderWorkspace();
             }
           }).subscribe();
 
         isCloudConnected = true;
-        badge.textContent = '● Cloud DB Terhubung (Real-Time)';
-        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        if (badge) {
+          badge.textContent = '● Cloud DB Terhubung (Real-Time)';
+          badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        }
       } catch (err) {
         console.warn('Supabase fallback lokal:', err.message);
-        badge.textContent = 'Mode Offline (Fallback Lokal)';
+        if (badge) badge.textContent = 'Mode Offline (Fallback Lokal)';
       }
+      renderWorkspace();
     }
 
     async function saveState() {
@@ -436,7 +442,22 @@
       alert('Database berhasil di-reset ke data awal!');
     }
 
-    // 4. AUTHENTICATION LOGIC
+    // 4. AUTHENTICATION LOGIC (STAFF ONLY: ADMIN & BARISTA)
+    function openStaffLoginPortal() {
+      document.getElementById('app-shell').classList.add('hidden');
+      const portal = document.getElementById('auth-portal');
+      portal.classList.remove('hidden');
+      portal.classList.add('flex');
+    }
+
+    function enterCustomerDirectly() {
+      const portal = document.getElementById('auth-portal');
+      portal.classList.add('hidden');
+      portal.classList.remove('flex');
+      document.getElementById('app-shell').classList.remove('hidden');
+      enterWorkspace({ id: 'customer', username: 'customer', name: 'Pelanggan Anggana.61', role: 'customer' });
+    }
+
     function switchAuthTab(tab) {
       const loginForm = document.getElementById('login-form');
       const regForm = document.getElementById('register-form');
@@ -463,52 +484,71 @@
       e.preventDefault();
       const u = document.getElementById('login-username').value.trim();
       const p = document.getElementById('login-password').value.trim();
-      const found = appState.users.find(x => x.username === u && x.password === p);
+      const found = appState.users.find(x => x.username === u && x.password === p && (x.role === 'admin' || x.role === 'barista'));
       if (!found) {
         const err = document.getElementById('login-error');
-        err.textContent = 'Username atau password tidak sesuai.';
+        err.textContent = 'Username atau password Admin/Barista tidak sesuai.';
         err.classList.remove('hidden');
         return;
       }
       document.getElementById('login-error').classList.add('hidden');
+      const portal = document.getElementById('auth-portal');
+      portal.classList.add('hidden');
+      portal.classList.remove('flex');
+      document.getElementById('app-shell').classList.remove('hidden');
       enterWorkspace(found);
     }
 
     async function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
+      const role = document.getElementById('reg-role').value;
       const username = document.getElementById('reg-username').value.trim();
       const password = document.getElementById('reg-password').value.trim();
       if (appState.users.some(u => u.username === username)) {
         alert('Username sudah digunakan, silakan pilih yang lain.');
         return;
       }
-      const newUser = { id: 'u' + Date.now(), username, password, name, role: 'customer' };
+      const newUser = { id: 'u' + Date.now(), username, password, name, role };
       appState.users.push(newUser);
       await saveState();
+      const portal = document.getElementById('auth-portal');
+      portal.classList.add('hidden');
+      portal.classList.remove('flex');
+      document.getElementById('app-shell').classList.remove('hidden');
       enterWorkspace(newUser);
-    }
-
-    function loginAsGuest() {
-      enterWorkspace({ id: 'guest', username: 'guest', name: 'Tamu Kiosk', role: 'customer' });
     }
 
     function enterWorkspace(user) {
       currentUser = user;
-      document.getElementById('auth-portal').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-      document.getElementById('user-display-name').textContent = user.name;
-      const roleMap = { customer: 'Aplikasi Pelanggan (Kiosk/Web)', barista: 'POS Barista / Staff', admin: 'Dasbor Admin / Manajer' };
+      const roleMap = {
+        customer: 'Pemesanan Pelanggan (Self-Order)',
+        barista: 'POS Barista / Staff',
+        admin: 'Dasbor Admin / Manajer'
+      };
       document.getElementById('role-badge').textContent = roleMap[user.role];
+
+      const rightHeader = document.getElementById('header-right-actions');
+      if (user.role === 'customer') {
+        rightHeader.innerHTML = `
+          <span class="text-xs text-stone-400 hidden md:inline">📍 Grand Wisata, Bekasi • 11.30 am – 08.30 pm</span>
+          <button onclick="openStaffLoginPortal()" class="px-4 py-1.5 rounded-xl bg-[#D4AF37]/20 hover:bg-[#D4AF37] text-[#D4AF37] hover:text-stone-950 border border-[#D4AF37]/40 text-xs font-bold transition">
+            Login Admin / Barista →
+          </button>
+        `;
+      } else {
+        rightHeader.innerHTML = `
+          <span class="text-sm text-stone-300 hidden sm:inline">${user.name}</span>
+          <button onclick="logout()" class="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-red-500/20 hover:text-red-300 text-xs font-semibold transition">
+            Keluar ke Menu Customer
+          </button>
+        `;
+      }
       renderWorkspace();
     }
 
     function logout() {
-      currentUser = null;
-      cart = [];
-      activeVoucher = null;
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('auth-portal').classList.remove('hidden');
+      enterCustomerDirectly();
     }
 
     // 5. MAIN ROUTER BY ROLE
@@ -519,17 +559,26 @@
       else if (currentUser.role === 'admin') renderAdminView(container);
     }
 
-    // ==================== ROLE 1: CUSTOMER VIEW ====================
+    // ==================== ROLE 1: CUSTOMER VIEW (LANGSUNG HALAMAN UTAMA) ====================
     function renderCustomerView(container) {
       const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
-      const myOrders = appState.orders.filter(o => o.userId === currentUser.id || (currentUser.id === 'guest' && o.userId === 'guest'));
+      const myOrders = appState.orders;
 
       let html = `
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div class="flex gap-2 bg-white p-1.5 rounded-2xl border border-stone-200 shadow-sm">
-            <button onclick="custTab='catalog';renderWorkspace()" class="px-4 py-2 rounded-xl text-xs font-bold ${custTab==='catalog'?'bg-stone-900 text-white':'text-stone-600'}">Katalog Menu</button>
-            <button onclick="custTab='cart';renderWorkspace()" class="px-4 py-2 rounded-xl text-xs font-bold ${custTab==='cart'?'bg-stone-900 text-white':'text-stone-600'}">Keranjang (${cartCount})</button>
-            <button onclick="custTab='status';renderWorkspace()" class="px-4 py-2 rounded-xl text-xs font-bold ${custTab==='status'?'bg-stone-900 text-white':'text-stone-600'}">Status Pesanan (${myOrders.length})</button>
+        <!-- Brand Hero Banner untuk Customer -->
+        <div class="dark-espresso text-white rounded-3xl p-6 lg:p-8 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-white/10">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/30">#anggana.61</span>
+              <span class="text-xs text-stone-400">📍 Grand Wisata, Bekasi • 📞 0851-5637-5080</span>
+            </div>
+            <h1 class="font-serif-brand text-2xl lg:text-4xl font-bold text-white">Selamat Datang di Anggana.61 Coffee &amp; Resto</h1>
+            <p class="text-xs lg:text-sm text-stone-300 mt-1.5">Pilih menu favoritmu, atur takaran gula &amp; es, lalu kirim pesanan langsung ke dapur barista.</p>
+          </div>
+          <div class="flex gap-2 bg-white/10 p-1.5 rounded-2xl shrink-0 self-start lg:self-center">
+            <button onclick="custTab='catalog';renderWorkspace()" class="px-4 py-2.5 rounded-xl text-xs font-bold transition ${custTab==='catalog'?'bg-[#D4AF37] text-stone-950':'text-stone-200 hover:bg-white/10'}">Katalog Menu</button>
+            <button onclick="custTab='cart';renderWorkspace()" class="px-4 py-2.5 rounded-xl text-xs font-bold transition ${custTab==='cart'?'bg-[#D4AF37] text-stone-950':'text-stone-200 hover:bg-white/10'}">Keranjang (${cartCount})</button>
+            <button onclick="custTab='status';renderWorkspace()" class="px-4 py-2.5 rounded-xl text-xs font-bold transition ${custTab==='status'?'bg-[#D4AF37] text-stone-950':'text-stone-200 hover:bg-white/10'}">Status Pesanan (${myOrders.length})</button>
           </div>
         </div>
       `;
@@ -581,7 +630,7 @@
             <h2 class="text-lg font-bold">Checkout &amp; Voucher</h2>
             <div>
               <label class="block text-xs font-bold text-stone-600 mb-1">Nomor Meja / Nama Pemesan</label>
-              <input id="cust-table-name" type="text" value="${currentUser.name} (Meja 01)" class="w-full border border-stone-300 rounded-xl p-2.5 text-sm" />
+              <input id="cust-table-name" type="text" placeholder="Contoh: Meja 05 - Bima" class="w-full border border-stone-300 rounded-xl p-2.5 text-sm" />
             </div>
             <div>
               <label class="block text-xs font-bold text-stone-600 mb-1">Kode Voucher (Coba: ANGGANA10)</label>
@@ -613,6 +662,7 @@
                 <div>
                   <div class="flex items-center gap-2.5">
                     <span class="font-bold text-stone-900">${o.id}</span>
+                    <span class="text-xs font-semibold text-stone-700">• ${o.customerName}</span>
                     <span class="text-xs text-stone-400">• ${o.createdAt} WIB</span>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${o.paymentStatus==='Lunas'?'bg-emerald-50 text-emerald-700':'bg-red-50 text-red-700'}">${o.paymentStatus}</span>
                   </div>
@@ -671,14 +721,14 @@
 
     async function submitCustomerOrder() {
       if (cart.length === 0) return;
-      const customerName = document.getElementById('cust-table-name').value.trim() || currentUser.name;
+      const customerName = document.getElementById('cust-table-name').value.trim() || 'Pelanggan Meja';
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const discount = activeVoucher ? Math.round(subtotal * (activeVoucher.discountPercent / 100)) : 0;
 
       const newOrder = {
         id: 'ORD-' + Math.floor(100 + Math.random() * 900),
         customerName,
-        userId: currentUser.id,
+        userId: 'customer',
         items: [...cart],
         subtotal,
         voucherCode: activeVoucher ? activeVoucher.code : '',
@@ -1191,7 +1241,6 @@
               <select id="u-role" class="w-full border border-stone-300 rounded-xl p-2.5 text-sm">
                 <option value="barista">Barista / Staff</option>
                 <option value="admin">Admin / Manajer</option>
-                <option value="customer">Customer</option>
               </select>
               <button onclick="addNewUser()" class="w-full py-3 rounded-xl bg-stone-900 text-white text-xs font-bold">+ Simpan Akun</button>
             </div>
@@ -1314,7 +1363,8 @@
       el.classList.remove('flex');
     }
 
-    // Boot Application
+    // Boot Application directly to Customer View
+    enterCustomerDirectly();
     initCloudDB();
   </script>
 </body>
