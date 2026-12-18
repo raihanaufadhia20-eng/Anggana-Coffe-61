@@ -348,7 +348,7 @@
           discount: 4800,
           total: 43200,
           paymentStatus: 'Belum Bayar',
-          paymentMethod: '-',
+          paymentMethod: 'QRIS',
           cashReceived: 0,
           kdsStatus: 'Pending',
           createdAt: '14:15'
@@ -633,6 +633,15 @@
               <input id="cust-table-name" type="text" placeholder="Contoh: Meja 05 - Bima" class="w-full border border-stone-300 rounded-xl p-2.5 text-sm" />
             </div>
             <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">Metode Pembayaran</label>
+              <select id="cust-payment-method" onchange="updateCustomerPaymentHint()" class="w-full border border-stone-300 rounded-xl p-2.5 text-sm bg-white font-semibold">
+                <option value="QRIS">QRIS (Scan di Kasir)</option>
+                <option value="Tunai (Cash)">Tunai / Cash (Bayar di Kasir)</option>
+                <option value="Debit / EDC">Debit / Kartu EDC</option>
+              </select>
+              <p id="cust-payment-hint" class="text-[11px] text-stone-500 mt-1">Silakan selesaikan pembayaran QRIS di meja kasir.</p>
+            </div>
+            <div>
               <label class="block text-xs font-bold text-stone-600 mb-1">Kode Voucher (Coba: ANGGANA10)</label>
               <div class="flex gap-2">
                 <input id="cust-voucher-code" type="text" value="${activeVoucher ? activeVoucher.code : ''}" placeholder="Masukkan kode" class="flex-1 border border-stone-300 rounded-xl px-3 py-2 text-xs uppercase" />
@@ -660,11 +669,12 @@
             html += `
               <div class="bg-white rounded-3xl p-5 border border-stone-200 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div class="flex items-center gap-2.5">
+                  <div class="flex flex-wrap items-center gap-2.5">
                     <span class="font-bold text-stone-900">${o.id}</span>
                     <span class="text-xs font-semibold text-stone-700">• ${o.customerName}</span>
                     <span class="text-xs text-stone-400">• ${o.createdAt} WIB</span>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${o.paymentStatus==='Lunas'?'bg-emerald-50 text-emerald-700':'bg-red-50 text-red-700'}">${o.paymentStatus}</span>
+                    ${o.paymentMethod && o.paymentMethod !== '-' ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800">${o.paymentMethod}</span>` : ''}
                   </div>
                   <p class="text-xs text-stone-600 mt-1">${o.items.map(i => `${i.name} (${i.qty}x)`).join(', ')}</p>
                   <p class="text-sm font-bold text-stone-900 mt-1.5">Total: Rp ${o.total.toLocaleString('id-ID')}</p>
@@ -680,6 +690,19 @@
       }
 
       container.innerHTML = html;
+    }
+
+    function updateCustomerPaymentHint() {
+      const methodEl = document.getElementById('cust-payment-method');
+      const hintEl = document.getElementById('cust-payment-hint');
+      if (!methodEl || !hintEl) return;
+      if (methodEl.value === 'QRIS') {
+        hintEl.textContent = 'Silakan selesaikan pembayaran QRIS di meja kasir.';
+      } else if (methodEl.value === 'Tunai (Cash)') {
+        hintEl.textContent = 'Pembayaran tunai dilakukan langsung di meja kasir.';
+      } else {
+        hintEl.textContent = 'Pembayaran Debit / Kartu menggunakan mesin EDC di kasir.';
+      }
     }
 
     function openCustomModal(menuId) {
@@ -722,6 +745,7 @@
     async function submitCustomerOrder() {
       if (cart.length === 0) return;
       const customerName = document.getElementById('cust-table-name').value.trim() || 'Pelanggan Meja';
+      const paymentMethod = document.getElementById('cust-payment-method')?.value || 'QRIS';
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const discount = activeVoucher ? Math.round(subtotal * (activeVoucher.discountPercent / 100)) : 0;
 
@@ -735,7 +759,7 @@
         discount,
         total: subtotal - discount,
         paymentStatus: 'Belum Bayar',
-        paymentMethod: '-',
+        paymentMethod,
         cashReceived: 0,
         kdsStatus: 'Pending',
         createdAt: new Date().toTimeString().slice(0, 5)
@@ -774,10 +798,11 @@
             ${appState.orders.slice().reverse().map(o => `
               <div class="p-5 flex flex-wrap items-center justify-between gap-4 hover:bg-stone-50/70">
                 <div>
-                  <div class="flex items-center gap-2.5">
+                  <div class="flex flex-wrap items-center gap-2.5">
                     <span class="font-bold text-stone-900">${o.id}</span>
                     <span class="text-sm font-semibold text-stone-700">${o.customerName}</span>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${o.paymentStatus==='Lunas'?'bg-emerald-100 text-emerald-800':'bg-amber-100 text-amber-800'}">${o.paymentStatus}</span>
+                    ${o.paymentMethod && o.paymentMethod !== '-' ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">${o.paymentMethod}</span>` : ''}
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-700">Dapur: ${o.kdsStatus}</span>
                   </div>
                   <p class="text-xs text-stone-500 mt-1">${o.items.map(i => `${i.name} x${i.qty} [${i.custom}]`).join(' • ')}</p>
@@ -813,7 +838,7 @@
                   <div class="flex justify-between items-start">
                     <div>
                       <p class="font-bold text-sm text-stone-900">${o.id} • ${o.customerName}</p>
-                      <p class="text-[11px] text-stone-400">${o.createdAt} • ${o.paymentStatus}</p>
+                      <p class="text-[11px] text-stone-400">${o.createdAt} • ${o.paymentStatus}${o.paymentMethod && o.paymentMethod !== '-' ? ' ('+o.paymentMethod+')' : ''}</p>
                     </div>
                     <button onclick="openPaymentModal('${o.id}')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-stone-300 font-semibold hover:bg-stone-100">🧾 Struk</button>
                   </div>
